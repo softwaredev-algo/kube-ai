@@ -468,6 +468,27 @@
   
   
     <li class="md-nav__item">
+      <a href="how-to/configure-speech-to-text/" class="md-nav__link">
+        
+  
+  <span class="md-ellipsis">
+    Configure Speech To Text
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="how-to/manage-models/" class="md-nav__link">
         
   
@@ -879,12 +900,13 @@
 - Some Google Engineer</p>
 </blockquote>
 <p>✅️  Drop-in replacement for OpenAI with API compatibility<br />
-🚀  Serve OSS LLMs on CPUs or GPUs<br />
 ⚖️  Scale from zero, autoscale based on load<br />
+🚀  Serve OSS LLMs on CPUs or GPUs<br />
+💬  Fast speed to text on CPU or GPU<br />
 🛠️  Zero dependencies (no Istio, Knative, etc.) <br />
-🤖  Operates OSS model servers (vLLM and Ollama)<br />
-🔋  Additional OSS addons included (<a href="https://github.com/open-webui/open-webui">OpenWebUI</a> i.e. ChatGPT UI)<br />
-✉️  Plug-n-play with cloud messaging systems (Kafka, PubSub, etc.)</p>
+🤖  Operates OSS model servers (vLLM, Ollama, FasterWhisper)<br />
+🔋  Chat UI included (<a href="https://github.com/open-webui/open-webui">OpenWebUI</a><br />
+✉️  Batch inference with messaging systems (Kafka, PubSub, etc.)</p>
 <h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
 <p>KubeAI serves an OpenAI compatible HTTP API. Admins can configure ML models via <code>kind: Model</code> Kubernetes Custom Resources. KubeAI can be thought of as a Model Operator (See <a href="https://kubernetes.io/docs/concepts/extend-kubernetes/operator/">Operator Pattern</a>) that manages <a href="https://github.com/vllm-project/vllm">vLLM</a> and <a href="https://github.com/ollama/ollama">Ollama</a> servers.</p>
 <p><img src="./diagrams/arch.excalidraw.png"></img></p>
@@ -962,6 +984,7 @@ helm<span class="w"> </span>upgrade<span class="w"> </span>--install<span class=
 /v1/completions
 /v1/embeddings
 /v1/models
+/v1/audio/transcriptions
 
 <span class="c1"># Planned #</span>
 <span class="c1"># /v1/assistants/*</span>

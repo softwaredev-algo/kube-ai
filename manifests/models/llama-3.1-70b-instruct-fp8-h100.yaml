@@ -11,6 +11,7 @@ spec:
   args:
     - --max-model-len=65536
     - --max-num-batched-token=65536
+    - --max-num-seqs=1024
     - --gpu-memory-utilization=0.9
     - --tensor-parallel-size=2
     - --enable-prefix-caching
